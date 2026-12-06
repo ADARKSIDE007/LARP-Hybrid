@@ -65,6 +65,14 @@ Set LARP_ADAPTIVE_VRAM=0 to disable.
 | Internal resolution | Approximately 1920x1080 |
 | Target base FPS | 30 |
 | Frame Generation | MVFG 2x / 4x |
+| FSR version | 4.1.2 |
+| Ray tracing | Active |
+| Graphics API | DirectX 12 via VKD3D-Proton |
+| Display mode | Borderless |
+| GPU architecture | AMD RDNA4 |
+| Render scale | 75% per dimension |
+| Internal pixel count | 56.25% of native resolution (nominal) |
+| Pipeline cache | Previously populated and reused |
 
 ### Automated tests
 
