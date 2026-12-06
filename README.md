@@ -241,6 +241,22 @@ registrado entre as sessões analisadas.
 
 A versão v0.2.0 permanece experimental.
 
+
+## Guias de instalação e suporte
+
+Para facilitar a instalação e configuração do LARP Hybrid,
+foram disponibilizados dois guias completos em português:
+
+| Documentação | Conteúdo |
+|---|---|
+| [Instalação no Linux](INSTALACAO-LINUX.md) | Drivers, Vulkan, UMU Launcher, GE-Proton, dependências, configuração gráfica e primeira execução. |
+| [Solução de problemas](SOLUCAO-DE-PROBLEMAS.md) | Stuttering, FPS, RAM, VRAM, Swap, GTT, shaders, pipelines e coleta de logs. |
+
+Os tutoriais utilizam o Linux Mint 22.3 como referência.
+
+Recomenda-se a versão v0.1.0 para os testes iniciais.
+
+
 ## Instalação
 
 As versões disponibilizadas contêm executáveis
@@ -335,4 +351,3 @@ ou com os projetos originais.
 
 A redistribuição de recursos derivados de terceiros
 está condicionada às respectivas permissões e licenças.
-
