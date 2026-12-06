@@ -1,3 +1,20 @@
 /target
 **/*.rs.bk
 
+
+/target/
+/dist/
+*.exe
+*.dll
+*.log
+*.zip
+*.patch
+.env
+linux.env
+game-dir.txt
+/cache/
+/data/
+/saves/
+/storage/
+/local/
+/pfx/
