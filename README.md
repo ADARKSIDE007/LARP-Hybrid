@@ -1,299 +1,338 @@
-# LARP-Hybrid
+# LARP Hybrid
 
-Unofficial experimental community project based on LARP, incorporating selected optimizations from Victory X-Mem.
+Projeto comunitário, independente e experimental,
+baseado no LARP, incorporando otimizações selecionadas
+do Victory X-Mem.
 
-## Versions
+O objetivo do projeto é aprimorar o desempenho,
+a estabilidade e o gerenciamento de recursos durante
+a execução, com foco inicial na arquitetura AMD RDNA4
+em ambiente Linux.
 
-| Version | Status | Features |
+## Versões disponíveis
+
+| Versão | Situação | Principais alterações |
 |---|---|---|
-| v0.1.0 | Recommended for testing | Optimized BCPack AVX2/SSE decoder |
-| v0.2.0 | Experimental | BCPack, LARP PR #185 and optional adaptive VRAM management |
+| v0.1.0 | Recomendada para testes | Decodificador BCPack otimizado com AVX2/SSE |
+| v0.2.0 | Experimental | Otimizações BCPack, PR #185 do LARP e gerenciamento adaptativo de VRAM |
 
-## Features
+## Principais recursos
 
-- Optimized texture decompression.
-- AVX2/SSE acceleration with scalar fallback.
-- Linux and Proton compatibility.
-- Existing LARP ray tracing and frame generation support.
-- Experimental adaptive VRAM management in v0.2.0.
+- Otimização da descompressão de texturas.
+- Aceleração por instruções AVX2/SSE.
+- Alternativa de processamento escalar.
+- Compatibilidade testada com Linux e Proton.
+- Preservação dos recursos de Ray Tracing do LARP.
+- Preservação dos recursos de Frame Generation.
+- Otimizações de processamento da CPU na v0.2.0.
+- Gerenciamento adaptativo experimental de VRAM na v0.2.0.
 
-## Tested hardware
+## Ambiente de testes
 
-- AMD Ryzen 7 5700X
-- AMD Radeon RX 9060 XT 16 GB
-- 16 GB DDR4 RAM
-- Linux Mint
-- Proton and RADV
+### Hardware
 
-NVIDIA compatibility has not yet been independently validated.
-
-## Installation
-
-These releases are replacement executables, not standalone installers.
-
-A compatible upstream LARP runtime and legally obtained game files are required.
-
-1. Close LARP.
-2. Back up the original bin/larp.exe.
-3. Extract the selected Hybrid release.
-4. Replace bin/larp.exe.
-5. Launch using the existing LARP runtime.
-
-## Adaptive VRAM
-
-Available in v0.2.0 only.
-
-Set LARP_ADAPTIVE_VRAM=1 to enable.
-Set LARP_ADAPTIVE_VRAM=0 to disable.
-
-## Performance and testing
-
-### Test environment
-
-| Component | Specification |
+| Componente | Especificação |
 |---|---|
-| CPU | AMD Ryzen 7 5700X |
-| GPU | AMD Radeon RX 9060 XT 16 GB (RDNA4) |
-| RAM | 16 GB DDR4 3000 MHz |
-| Motherboard | MSI MPG B550 Gaming Plus |
-| OS | Linux Mint 22.3 |
-| Graphics driver | Mesa RADV 25.2.8 |
-| Compatibility layer | GE-Proton 11-16 |
-| Swap | 32 GiB |
-| Output resolution | 2560x1440 (1440p) |
-| Upscaler | FSR 75% |
-| Internal resolution | Approximately 1920x1080 |
-| Target base FPS | 30 |
-| Frame Generation | MVFG 2x / 4x |
-| FSR version | 4.1.2 |
-| Ray tracing | Active |
-| Graphics API | DirectX 12 via VKD3D-Proton |
-| Display mode | Borderless |
-| GPU architecture | AMD RDNA4 |
-| Render scale | 75% per dimension |
-| Internal pixel count | 56.25% of native resolution (nominal) |
-| Pipeline cache | Previously populated and reused |
+| Processador | AMD Ryzen 7 5700X |
+| Placa de vídeo | AMD Radeon RX 9060 XT 16 GB |
+| Arquitetura gráfica | AMD RDNA4 |
+| Memória RAM | 16 GB DDR4 3000 MHz |
+| Placa-mãe | MSI MPG B550 Gaming Plus |
+| Memória virtual (Swap) | 32 GiB |
 
-### Automated tests
+### Software
 
-- v0.1.0: successful release compilation.
-- BCPack: 20 tests passed, 0 failed, 2 ignored.
-- AVX2/SSE acceleration with scalar fallback.
-- v0.2.0: successful release compilation.
-- Both versions tested during gameplay on RDNA4.
-- Adaptive VRAM tested enabled and disabled.
-- Release executable integrity verified with SHA-256.
+| Componente | Especificação |
+|---|---|
+| Sistema operacional | Linux Mint 22.3 |
+| Driver gráfico | Mesa RADV 25.2.8 |
+| Camada de compatibilidade | GE-Proton 11-16 |
+| API gráfica | DirectX 12 via VKD3D-Proton |
 
-Full GPU regression testing remains pending.
+### Configurações gráficas
 
-### Gameplay results
+| Configuração | Valor utilizado |
+|---|---|
+| Resolução de saída | 2560 × 1440 (QHD) |
+| Resolução interna aproximada | 1920 × 1080 (Full HD) |
+| Tecnologia de upscaling | AMD FSR |
+| Versão do FSR | 4.1.2 |
+| Escala de renderização | 75% |
+| Quantidade nominal de pixels renderizados | 56,25% da resolução nativa |
+| Meta de FPS base | 30 FPS |
+| Frame Generation | MVFG 2x e 4x |
+| Ray Tracing | Ativo |
+| Modo de exibição | Janela sem bordas |
+| Cache de pipelines | Previamente compilado e reaproveitado |
 
-Test date: December 6, 2026.
+A escala de renderização de 75% corresponde a
+75% de cada dimensão da resolução de saída.
 
-| Version / configuration | Logged renderer FPS | Frame Generation | Projected FPS with FG |
+Isso representa aproximadamente 56,25% da quantidade
+de pixels da resolução nativa antes do upscaling.
+
+## Resultados dos testes de desempenho
+
+Testes realizados em 6 de dezembro de 2026.
+
+### FPS registrado e projeção com Frame Generation
+
+| Versão e configuração | FPS médio do renderer | Frame Generation | FPS projetado com FG |
 |---|---:|---:|---:|
-| v0.1 - Faulty HDD present | 20.94 | MVFG 4x | 83.76 |
-| v0.1 - Faulty HDD removed | 21.64 | MVFG 4x | 86.56 |
-| **v0.1 - Recommended** | **28.24** | **MVFG 2x** | **56.48** |
-| v0.2 - Adaptive OFF | 26.61 | MVFG 2x | 53.22 |
-| v0.2 - Adaptive ON | 24.87 | MVFG 2x | 49.74 |
+| v0.1.0 — Com HD defeituoso | 20,94 | 4x | 83,76 |
+| v0.1.0 — Sem HD defeituoso | 21,64 | 4x | 86,56 |
+| **v0.1.0 — Recomendada** | **28,24** | **2x** | **56,48** |
+| v0.2.0 — Adaptive VRAM desativado | 26,61 | 2x | 53,22 |
+| v0.2.0 — Adaptive VRAM ativado | 24,87 | 2x | 49,74 |
 
-Projected FPS assumes the renderer metric represents
-base frames and multiplies it by the configured FG factor.
-This assumption has not yet been independently validated.
+### Interpretação dos resultados
 
-Projected FPS is NOT measured display FPS.
+O FPS do renderer corresponde à métrica registrada
+nos logs durante as sessões de gameplay.
 
-### Renderer FPS comparison
+O FPS projetado com Frame Generation é calculado
+multiplicando o FPS registrado pelo fator de geração
+de quadros configurado.
 
-    v0.1 FG4x faulty HDD  20.94  #####################
-    v0.1 FG4x no bad HDD  21.64  ######################
-    v0.1 FG2x             28.24  ############################
-    v0.2 Adaptive OFF     26.61  ###########################
-    v0.2 Adaptive ON      24.87  #########################
+Essa projeção pressupõe que a métrica do renderer
+corresponde exclusivamente aos quadros base, hipótese
+que ainda necessita de validação independente.
 
-### Frame-time results
+**Os valores projetados não representam medições
+diretas do FPS final exibido no monitor.**
 
-Lower is better.
+O desempenho efetivamente exibido pode variar devido
+ao ritmo de apresentação dos quadros, descarte de
+quadros, custo da geração e taxa de atualização
+do monitor.
 
-| Configuration | Mean frame time | Log samples |
+### Comparativo visual de FPS registrado
+
+    v0.1 FG4x com HD defeituoso  20,94  #####################
+    v0.1 FG4x sem HD defeituoso  21,64  ######################
+    v0.1 FG2x                   28,24  ############################
+    v0.2 Adaptive desativado    26,61  ###########################
+    v0.2 Adaptive ativado       24,87  #########################
+
+### Tempo médio por quadro (Frame Time)
+
+Quanto menor o tempo por quadro, melhor.
+
+| Configuração | Tempo médio por quadro | Amostras |
 |---|---:|---:|
-| v0.1 FG4x faulty HDD | 50.20 ms | 276 |
-| v0.1 FG4x no bad HDD | 49.43 ms | 111 |
-| v0.1 FG2x | 35.64 ms | 89 |
-| v0.2 Adaptive OFF | 39.77 ms | 237 |
-| v0.2 Adaptive ON | 42.56 ms | 129 |
+| v0.1 FG4x com HD defeituoso | 50,20 ms | 276 |
+| v0.1 FG4x sem HD defeituoso | 49,43 ms | 111 |
+| v0.1 FG2x | 35,64 ms | 89 |
+| v0.2 Adaptive desativado | 39,77 ms | 237 |
+| v0.2 Adaptive ativado | 42,56 ms | 129 |
 
-### Adaptive VRAM comparison
+## Gerenciamento adaptativo de VRAM
 
-| Metric | Adaptive OFF | Adaptive ON |
+Recurso experimental disponível exclusivamente
+na versão v0.2.0.
+
+O gerenciamento adaptativo busca ajustar a margem
+de segurança da memória gráfica de acordo com
+a disponibilidade de memória informada ao processo.
+
+Durante os testes, a margem adicional de segurança
+aumentou progressivamente de 256 MiB para 1024 MiB.
+
+### Comparativo de desempenho
+
+| Métrica | Desativado | Ativado |
 |---|---:|---:|
-| Mean renderer FPS | 26.61 | 24.87 |
-| Mean frame time | 39.77 ms | 42.56 ms |
-| Mean interval P95 | 46.71 ms | 49.53 ms |
-| Mean interval P99 | 57.87 ms | 63.26 ms |
+| FPS médio registrado | 26,61 | 24,87 |
+| Tempo médio por quadro | 39,77 ms | 42,56 ms |
+| Média dos percentis P95 | 46,71 ms | 49,53 ms |
+| Média dos percentis P99 | 57,87 ms | 63,26 ms |
 
-Adaptive VRAM was successfully activated and increased
-its additional safety margin from 256 MiB to 1024 MiB
-in response to low process memory headroom.
+O funcionamento do gerenciamento adaptativo foi
+observado nos logs, mas não foi demonstrado ganho
+de FPS nas sessões analisadas.
 
-No measured FPS improvement was demonstrated by
-Adaptive VRAM in these particular sessions.
+O recurso permanece desativado por padrão.
 
-### Methodology and limitations
+### Como ativar
 
-- Results extracted from five gameplay logs.
-- Arithmetic means of renderer samples with more
-  than 1,000 draws per frame.
-- P95 and P99 are means of interval percentiles,
-  not global session percentiles.
-- Final displayed FPS was not independently measured.
-- Gameplay routes, duration, cache conditions and
-  scene complexity were not identical.
-- Memory paging and frame-time spikes were observed.
-- A faulty secondary HDD affected early testing.
-- No controlled benchmark against original LARP
-  v1.1.2 has been completed.
-- Results do not prove a causal performance gain
-  from any individual optimization.
-- NVIDIA, Intel and other AMD architectures remain
-  independently unvalidated.
+Defina a variável de ambiente:
 
-### Recommended configuration for initial testing
+    LARP_ADAPTIVE_VRAM=1
 
-- LARP Hybrid v0.1.0.
-- 2560x1440 output resolution.
-- FSR scale 0.75.
-- MVFG 2x.
-- Target base frame rate: 30 FPS.
+### Como desativar
 
-Hybrid v0.2.0 remains experimental.
-Adaptive VRAM is disabled by default.
+    LARP_ADAPTIVE_VRAM=0
 
----
+## Testes automatizados e validação
 
-## Testes e desempenho (PT-BR)
+### Versão v0.1.0
 
-Testes realizados em 6 de dezembro de 2026,
-utilizando Ryzen 7 5700X, RX 9060 XT 16 GB,
-16 GB DDR4 3000 MHz, Linux Mint 22.3,
-Mesa RADV 25.2.8 e GE-Proton 11-16.
-
-Resolucao de saida: 2560x1440.
-FSR: 75%.
-Meta de FPS base: 30.
-
-### Resultados de gameplay
-
-| Versao / configuracao | FPS do renderer | Frame Generation | FPS projetado com FG |
-|---|---:|---:|---:|
-| v0.1 - Com HD defeituoso | 20,94 | 4x | 83,76 |
-| v0.1 - Sem HD defeituoso | 21,64 | 4x | 86,56 |
-| **v0.1 - Recomendada** | **28,24** | **2x** | **56,48** |
-| v0.2 - Adaptive OFF | 26,61 | 2x | 53,22 |
-| v0.2 - Adaptive ON | 24,87 | 2x | 49,74 |
-
-O FPS do renderer foi extraido diretamente dos logs.
-
-O FPS projetado com Frame Generation considera
-a hipotese de que o FPS registrado corresponde
-aos quadros base, multiplicando esse valor pelo
-fator de geracao configurado.
-
-Essa hipotese ainda precisa de validacao independente.
-
-Os valores projetados NAO representam medicoes
-diretas dos quadros exibidos no monitor.
-
-### Testes automatizados
-
-- BCPack: 20 testes aprovados.
+- Compilação em modo release concluída com sucesso.
+- Compilação realizada no Linux utilizando LLVM.
+- Alvo de compilação Windows x86-64 MSVC.
+- 20 testes unitários do BCPack aprovados.
 - Nenhum teste reprovado.
 - Dois testes ignorados.
-- Ambas as versoes compiladas com sucesso.
-- Ambas testadas em gameplay na arquitetura RDNA4.
-- Integridade dos executaveis verificada por SHA-256.
+- Testes de gameplay realizados em AMD RDNA4.
 
-### Conclusao
+### Versão v0.2.0
 
-A v0.1 com MVFG 2x apresentou o maior FPS medio
-registrado entre as sessoes analisadas.
+- Compilação em modo release concluída com sucesso.
+- Integração das otimizações do PR #185 do LARP.
+- Testes com gerenciamento adaptativo de VRAM ativado.
+- Testes com gerenciamento adaptativo de VRAM desativado.
+- Testes de gameplay realizados em AMD RDNA4.
 
-O gerenciamento adaptativo de VRAM da v0.2
-funcionou, mas nao apresentou ganho de FPS
-comprovado nessas sessoes.
+### Integridade dos arquivos
 
-Os testes foram exploratorios, sem percursos
-e condicoes identicas. Nao constituem um
-benchmark controlado contra o LARP original.
+Os executáveis das duas versões foram verificados
+utilizando hashes SHA-256.
 
-A v0.1.0 permanece recomendada para testes iniciais.
-A v0.2.0 permanece experimental.
+A validação completa de regressões gráficas ainda
+não foi concluída.
 
-Testes e contribuicoes da comunidade sao bem-vindos.
+## Metodologia e limitações
 
----
+Os resultados apresentados são provenientes de
+sessões exploratórias de gameplay, não constituindo
+benchmarks controlados.
 
-## Building
+- Foram utilizadas cinco sessões de gameplay.
+- As médias são aritméticas, calculadas a partir
+  das amostras periódicas dos logs.
+- Foram consideradas amostras com mais de
+  1.000 chamadas de desenho por quadro.
+- Os valores P95 e P99 representam médias dos
+  percentis registrados em cada intervalo.
+- Esses percentis não correspondem aos percentis
+  globais de toda a sessão.
+- O FPS final com Frame Generation não foi
+  medido independentemente.
+- Os percursos, cenas, duração e condições de cache
+  não foram idênticos entre as sessões.
+- Foram observados picos de Frame Time e utilização
+  de memória virtual durante os testes.
+- Um HD secundário defeituoso provocou pressão
+  significativa de entrada e saída no sistema
+  durante os testes iniciais.
+- Ainda não foi realizado um benchmark controlado
+  contra o LARP v1.1.2 original.
+- Não há garantia de ganho de desempenho em
+  todas as configurações de hardware.
 
-See build-linux.sh, HYBRID.md and the upstream documentation.
+A compatibilidade com placas NVIDIA, Intel e outras
+arquiteturas AMD ainda não foi validada
+independentemente por este projeto.
 
-## Portugues
+## Configuração recomendada para testes iniciais
 
-Projeto comunitario experimental baseado no LARP, com otimizacoes selecionadas do Victory X-Mem.
+| Configuração | Recomendação |
+|---|---|
+| Versão | LARP Hybrid v0.1.0 |
+| Resolução de saída | 2560 × 1440 |
+| Upscaling | FSR |
+| Escala de renderização | 75% |
+| Frame Generation | MVFG 2x |
+| Meta de FPS base | 30 FPS |
+| Adaptive VRAM | Desativado |
 
-A versao v0.1.0 e recomendada inicialmente para testes.
-A versao v0.2.0 inclui gerenciamento adaptativo experimental de VRAM.
+A versão v0.1.0 apresentou o maior FPS médio
+registrado entre as sessões analisadas.
 
-Os executaveis exigem uma instalacao compativel do LARP.
+A versão v0.2.0 permanece experimental.
 
-## Credits
+## Instalação
 
-See [CREDITS.md](CREDITS.md).
+As versões disponibilizadas contêm executáveis
+de substituição, não instaladores completos.
 
-## Upstream documentation
+É necessária uma instalação compatível do LARP
+original e uma cópia do jogo obtida legalmente.
 
-See [README-UPSTREAM.md](README-UPSTREAM.md).
+1. Encerre completamente o LARP.
+2. Faça uma cópia de segurança do arquivo bin/larp.exe.
+3. Baixe e extraia a versão desejada do LARP Hybrid.
+4. Substitua o arquivo bin/larp.exe pelo novo executável.
+5. Inicie utilizando o ambiente de execução existente.
 
-## License
+Caso encontre problemas, restaure o executável
+original ou a versão anteriormente utilizada.
 
-GNU GPL v3. See LICENSE and original third-party notices.
+## Downloads
 
-This project is unofficial and is not affiliated with the original game developers.
-No proprietary game files are distributed.
+- [v0.1.0 — Recomendada para testes](https://github.com/rafaelprimo14-ctrl/LARP-Hybrid/releases/tag/v0.1.0)
+- [v0.2.0 — Experimental](https://github.com/rafaelprimo14-ctrl/LARP-Hybrid/releases/tag/v0.2.0)
+- [Todas as versões](https://github.com/rafaelprimo14-ctrl/LARP-Hybrid/releases)
 
-## Contributors and acknowledgements / Créditos e agradecimentos
+## Compilação do código-fonte
 
-LARP Hybrid is an unofficial derivative of LARP incorporating selected
-optimizations from Victory X-Mem.
+Consulte os seguintes arquivos:
 
-### Original projects / Projetos originais
+- [Script de compilação para Linux](build-linux.sh)
+- [Documentação técnica da integração](HYBRID.md)
+- [Documentação original do LARP](README-UPSTREAM.md)
 
-- [gamingwithhomie](https://github.com/gamingwithhomie) — Original [LARP project](https://github.com/gamingwithhomie/larp).
-- [lobomfz](https://github.com/lobomfz) — Original [Victory X-Mem project](https://github.com/lobomfz/VIctory-xmem).
+## Créditos e agradecimentos
 
-### Individual contributions / Contribuições individuais
+O LARP Hybrid é um projeto derivado não oficial
+do LARP, incorporando otimizações selecionadas
+do Victory X-Mem.
 
-| Contributor | Contribution | Hybrid version |
+### Projetos originais
+
+- [gamingwithhomie](https://github.com/gamingwithhomie) — Desenvolvedor do projeto original [LARP](https://github.com/gamingwithhomie/larp).
+- [lobomfz](https://github.com/lobomfz) — Desenvolvedor do projeto original [Victory X-Mem](https://github.com/lobomfz/VIctory-xmem).
+
+### Contribuições individuais
+
+| Desenvolvedor | Contribuição | Versão |
 |---|---|---|
-| [lucamzanon](https://github.com/lucamzanon) | BCPack AVX2/SSE decoder optimizations — [Victory X-Mem PR #363](https://github.com/lobomfz/VIctory-xmem/pull/363) | v0.1.0 and v0.2.0 |
-| [kirksw](https://github.com/kirksw) | CPU and GPU submission optimizations — [LARP PR #185](https://github.com/gamingwithhomie/larp/pull/185) | v0.2.0 |
-| [tommiehansen](https://github.com/tommiehansen) | Inspiration for adaptive VRAM management — [Victory X-Mem PR #356](https://github.com/lobomfz/VIctory-xmem/pull/356) | v0.2.0 |
-| [rafaelprimo14-ctrl](https://github.com/rafaelprimo14-ctrl) | Hybrid integration, adaptation, compilation, testing and maintenance | v0.1.0 and v0.2.0 |
+| [lucamzanon](https://github.com/lucamzanon) | Otimização do decodificador BCPack com AVX2/SSE — [PR #363](https://github.com/lobomfz/VIctory-xmem/pull/363) | v0.1.0 e v0.2.0 |
+| [kirksw](https://github.com/kirksw) | Otimizações de CPU e submissão de operações à GPU — [PR #185](https://github.com/gamingwithhomie/larp/pull/185) | v0.2.0 |
+| [tommiehansen](https://github.com/tommiehansen) | Inspiração para o gerenciamento adaptativo de VRAM — [PR #356](https://github.com/lobomfz/VIctory-xmem/pull/356) | v0.2.0 |
+| [rafaelprimo14-ctrl](https://github.com/rafaelprimo14-ctrl) | Integração, adaptação, compilação, testes e manutenção do LARP Hybrid | v0.1.0 e v0.2.0 |
 
-### Additional acknowledgements / Agradecimentos adicionais
+Agradecimentos especiais a todos os desenvolvedores,
+mantenedores, colaboradores e membros da comunidade
+envolvidos nos projetos originais.
 
-Special thanks to all original developers, maintainers, contributors
-and community testers of both projects.
+O LARP Hybrid não reivindica a autoria dos projetos
+originais nem das contribuições de seus desenvolvedores.
 
-LARP Hybrid does not claim authorship of the original projects or
-their contributors' work.
+- [Colaboradores do LARP](https://github.com/gamingwithhomie/larp/graphs/contributors)
+- [Colaboradores do Victory X-Mem](https://github.com/lobomfz/VIctory-xmem/graphs/contributors)
+- [Créditos detalhados](CREDITS.md)
 
-Todos os créditos e direitos autorais originais são preservados.
-O LARP Hybrid é uma integração independente e não possui vínculo
-oficial com os projetos originais.
+## Contribuições da comunidade
 
-- [LARP contributors](https://github.com/gamingwithhomie/larp/graphs/contributors)
-- [Victory X-Mem contributors](https://github.com/lobomfz/VIctory-xmem/graphs/contributors)
-- [Detailed credits / Créditos detalhados](CREDITS.md)
+São bem-vindos:
+
+- Relatos de desempenho.
+- Testes em diferentes configurações de hardware.
+- Relatos de falhas e problemas gráficos.
+- Sugestões de otimização.
+- Contribuições ao código-fonte.
+
+Ao relatar problemas, informe o hardware utilizado,
+sistema operacional, versão dos drivers, resolução,
+configurações gráficas e versão do LARP Hybrid.
+
+[Relatar problemas ou enviar sugestões](https://github.com/rafaelprimo14-ctrl/LARP-Hybrid/issues)
+
+## Licença
+
+GNU General Public License v3.0.
+
+Consulte o arquivo [LICENSE](LICENSE) e os avisos
+de licenciamento de terceiros.
+
+Os créditos e avisos de direitos autorais originais
+são preservados.
+
+Este é um projeto comunitário independente, sem
+vínculo oficial com os desenvolvedores do jogo
+ou com os projetos originais.
+
+A redistribuição de recursos derivados de terceiros
+está condicionada às respectivas permissões e licenças.
 
