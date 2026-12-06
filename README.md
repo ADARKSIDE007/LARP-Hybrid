@@ -78,3 +78,39 @@ GNU GPL v3. See LICENSE and original third-party notices.
 
 This project is unofficial and is not affiliated with the original game developers.
 No proprietary game files are distributed.
+
+## Contributors and acknowledgements / Créditos e agradecimentos
+
+LARP Hybrid is an unofficial derivative of LARP incorporating selected
+optimizations from Victory X-Mem.
+
+### Original projects / Projetos originais
+
+- [gamingwithhomie](https://github.com/gamingwithhomie) — Original [LARP project](https://github.com/gamingwithhomie/larp).
+- [lobomfz](https://github.com/lobomfz) — Original [Victory X-Mem project](https://github.com/lobomfz/VIctory-xmem).
+
+### Individual contributions / Contribuições individuais
+
+| Contributor | Contribution | Hybrid version |
+|---|---|---|
+| [lucamzanon](https://github.com/lucamzanon) | BCPack AVX2/SSE decoder optimizations — [Victory X-Mem PR #363](https://github.com/lobomfz/VIctory-xmem/pull/363) | v0.1.0 and v0.2.0 |
+| [kirksw](https://github.com/kirksw) | CPU and GPU submission optimizations — [LARP PR #185](https://github.com/gamingwithhomie/larp/pull/185) | v0.2.0 |
+| [tommiehansen](https://github.com/tommiehansen) | Inspiration for adaptive VRAM management — [Victory X-Mem PR #356](https://github.com/lobomfz/VIctory-xmem/pull/356) | v0.2.0 |
+| [rafaelprimo14-ctrl](https://github.com/rafaelprimo14-ctrl) | Hybrid integration, adaptation, compilation, testing and maintenance | v0.1.0 and v0.2.0 |
+
+### Additional acknowledgements / Agradecimentos adicionais
+
+Special thanks to all original developers, maintainers, contributors
+and community testers of both projects.
+
+LARP Hybrid does not claim authorship of the original projects or
+their contributors' work.
+
+Todos os créditos e direitos autorais originais são preservados.
+O LARP Hybrid é uma integração independente e não possui vínculo
+oficial com os projetos originais.
+
+- [LARP contributors](https://github.com/gamingwithhomie/larp/graphs/contributors)
+- [Victory X-Mem contributors](https://github.com/lobomfz/VIctory-xmem/graphs/contributors)
+- [Detailed credits / Créditos detalhados](CREDITS.md)
+
