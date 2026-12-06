@@ -111,13 +111,14 @@ pub(crate) struct Figures {
     pub(crate) system: u64,
     /// The card's own memory in use, by the system's count.
     pub(crate) used: u64,
+    extra_margin: u64,
 }
 
 impl Figures {
     /// What the layer aims to stay under: the budget less a sixteenth of
     /// it, at least [`MARGIN_LEAST`].
     pub(crate) fn target(&self) -> u64 {
-        self.budget.saturating_sub((self.budget / 16).max(MARGIN_LEAST))
+        self.budget.saturating_sub((self.budget / 16).max(MARGIN_LEAST).saturating_add(self.extra_margin))
     }
 
     /// The free space the streamed textures' heaps are held at while the
@@ -140,14 +141,56 @@ const HELD: Duration = Duration::from_millis(50);
 
 /// The last look at the system: the frame and the time of it, what it
 /// gave, and the bytes of the streamed textures' heaps then.
+// Experimental process-budget controller. Sample at most once per second.
+#[derive(Default)]
+struct AdaptiveMargin {
+    extra: u64,
+    healthy: u8,
+    at: Option<Instant>,
+}
+
+impl AdaptiveMargin {
+    fn update(&mut self, budget: u64, used: u64) -> u64 {
+        const MIB: u64 = 1 << 20;
+        if budget == 0 { *self = Self::default(); return 0; }
+        if self.at.is_some_and(|at| at.elapsed() < Duration::from_secs(1)) {
+            return self.extra;
+        }
+        self.at = Some(Instant::now());
+        let free = budget.saturating_sub(used);
+        let old = self.extra;
+        if free < 768 * MIB {
+            self.healthy = 0;
+            self.extra = (self.extra + 256 * MIB).min(1024 * MIB).min(budget / 8);
+        } else if free > (budget / 16).max(MARGIN_LEAST) + self.extra + 512 * MIB {
+            self.healthy = self.healthy.saturating_add(1);
+            if self.healthy >= 4 {
+                self.extra = self.extra.saturating_sub(64 * MIB);
+            }
+        } else {
+            self.healthy = 0;
+        }
+        if old != self.extra {
+            tracing::info!("adaptive VRAM: extra margin {} MiB, process headroom {} MiB", self.extra / MIB, free / MIB);
+        }
+        self.extra
+    }
+}
+
+fn adaptive_enabled() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var("LARP_ADAPTIVE_VRAM").as_deref() == Ok("1"))
+}
+
 struct Look {
     frame: u64,
     at: Option<Instant>,
     figures: Option<Figures>,
     heaps: u64,
+    adaptive: AdaptiveMargin,
 }
 
-static LOOK: Mutex<Look> = Mutex::new(Look { frame: 0, at: None, figures: None, heaps: 0 });
+static LOOK: Mutex<Look> = Mutex::new(Look { frame: 0, at: None, figures: None, heaps: 0, adaptive: AdaptiveMargin { extra: 0, healthy: 0, at: None } });
 
 /// The figures of this frame and the streamed textures' heaps' bytes at the
 /// look that gave them; the system is asked at the first call of a frame
@@ -163,7 +206,16 @@ fn look() -> (Option<Figures>, u64) {
         budget: if asked == 0 { system } else { system.min(asked) },
         system,
         used,
+        extra_margin: 0,
     });
+    if adaptive_enabled() {
+        if let Some(mut f) = l.figures {
+            f.extra_margin = l.adaptive.update(f.budget, f.used);
+            l.figures = Some(f);
+        } else {
+            l.adaptive = AdaptiveMargin::default();
+        }
+    }
     l.heaps = crate::texheap::bytes().map_or(0, |[heaps, _]| heaps);
     PLACED_SINCE.store(0, Relaxed);
     (l.frame, l.at) = (frame, Some(Instant::now()));

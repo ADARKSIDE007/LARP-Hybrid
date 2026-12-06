@@ -10,3 +10,14 @@ Successfully compiled on Linux Mint using LLVM and the MSVC target.
 BCPack tests: 20 passed, 2 ignored.
 Runtime tested on Ryzen 7 5700X and Radeon RX 9060 XT 16 GB.
 Performance improvements are not guaranteed.
+
+## Hybrid v0.2.0
+
+- Retains v0.1.0 BCPack optimizations.
+- Integrates LARP PR #185 by kirksw.
+- Adds optional adaptive VRAM margin management inspired by
+  Victory X-Mem PR #356 by tommiehansen.
+- Enable with LARP_ADAPTIVE_VRAM=1.
+- Disable with LARP_ADAPTIVE_VRAM=0 (default).
+- Successfully compiled and runtime tested on AMD RDNA4.
+- Experimental release; controlled benchmarks are still required.
