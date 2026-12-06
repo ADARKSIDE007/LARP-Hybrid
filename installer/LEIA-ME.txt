@@ -1,0 +1,4 @@
+LARP Hybrid Full — v1.0
+Extraia o ZIP e execute Instalar.sh. Se necessário, autorize execução nas propriedades do arquivo.
+Linux Mint/Ubuntu: verifica dependências APT e habilita i386 com autorização gráfica. AMD/Intel: Mesa dos repositórios configurados. NVIDIA: abre gerenciador de drivers, não troca driver automaticamente. UMU precisa estar instalado ou disponível no APT. Não altera GRUB, swap ou GTT. Não inclui jogo. Use cópia autorizada.
+Teste beta: instalação limpa, drivers, downloads e reinicialização ainda precisam de validação real. Não é uma release estável.

@@ -324,7 +324,7 @@ uname -r
 
 Relate problemas no repositório:
 
-https://github.com/rafaelprimo14-ctrl/LARP-Hybrid/issues
+https://github.com/ADARKSIDE007/LARP-Hybrid/issues
 
 ## 15. Limitações conhecidas
 

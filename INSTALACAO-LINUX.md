@@ -181,7 +181,7 @@ Consulte também a documentação Linux do projeto original.
 
 Baixe a versão recomendada e seu arquivo SHA-256:
 
-https://github.com/rafaelprimo14-ctrl/LARP-Hybrid/releases
+https://github.com/ADARKSIDE007/LARP-Hybrid/releases
 
 Verifique a integridade:
 

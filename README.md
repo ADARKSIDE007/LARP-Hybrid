@@ -1,5 +1,42 @@
 # LARP Hybrid
 
+
+## 🚀 Instalação simplificada — LARP Hybrid Full v1.0
+
+Com o objetivo de facilitar o acesso ao projeto, especialmente para usuários que possuem pouca ou nenhuma experiência com Linux, foi desenvolvido um instalador automatizado com interface gráfica moderna e intuitiva.
+
+O instalador simplifica a configuração do ambiente, realiza o download dos componentes necessários, instala dependências disponíveis, identifica a placa de vídeo e permite localizar os arquivos do jogo, inclusive em partições do Windows.
+
+### Principais funcionalidades
+
+- Interface gráfica moderna e intuitiva.
+- Instalação automatizada das dependências disponíveis.
+- Download e configuração do GE-Proton.
+- Detecção de GPUs AMD, NVIDIA e Intel.
+- Suporte a arquivos do jogo no Linux ou Windows.
+- Criação automática dos atalhos Jogar e Configurar.
+- Verificação de integridade dos downloads.
+- Menor necessidade de utilizar o terminal.
+
+### 📥 Download
+
+**[Baixar LARP Hybrid Full v1.0](https://github.com/ADARKSIDE007/LARP-Hybrid/releases/download/v1.0/LARP-Hybrid-Full-v1.0.zip)**
+
+1. Baixe e extraia o arquivo ZIP.
+2. Execute o arquivo `Instalar.sh`.
+3. Selecione a pasta do jogo.
+4. Clique em Instalar e Configurar.
+5. Utilize o atalho criado para jogar.
+
+A proposta é tornar a instalação mais acessível, permitindo que o usuário se preocupe menos com configurações técnicas e aproveite mais o jogo.
+
+**Ambiente testado:** Linux Mint 22.3, Ryzen 7 5700X e AMD Radeon RX 9060 XT 16 GB.
+
+**Observação:** alguns sistemas poderão exigir a instalação manual do UMU Launcher. Instalações em sistemas limpos e a compatibilidade com NVIDIA e Intel ainda não foram validadas.
+
+---
+
+
 Projeto comunitário, independente e experimental,
 baseado no LARP, incorporando otimizações selecionadas
 do Victory X-Mem.
@@ -276,9 +313,9 @@ original ou a versão anteriormente utilizada.
 
 ## Downloads
 
-- [v0.1.0 — Recomendada para testes](https://github.com/rafaelprimo14-ctrl/LARP-Hybrid/releases/tag/v0.1.0)
-- [v0.2.0 — Experimental](https://github.com/rafaelprimo14-ctrl/LARP-Hybrid/releases/tag/v0.2.0)
-- [Todas as versões](https://github.com/rafaelprimo14-ctrl/LARP-Hybrid/releases)
+- [v0.1.0 — Recomendada para testes](https://github.com/ADARKSIDE007/LARP-Hybrid/releases/tag/v0.1.0)
+- [v0.2.0 — Experimental](https://github.com/ADARKSIDE007/LARP-Hybrid/releases/tag/v0.2.0)
+- [Todas as versões](https://github.com/ADARKSIDE007/LARP-Hybrid/releases)
 
 ## Compilação do código-fonte
 
@@ -306,7 +343,7 @@ do Victory X-Mem.
 | [lucamzanon](https://github.com/lucamzanon) | Otimização do decodificador BCPack com AVX2/SSE — [PR #363](https://github.com/lobomfz/VIctory-xmem/pull/363) | v0.1.0 e v0.2.0 |
 | [kirksw](https://github.com/kirksw) | Otimizações de CPU e submissão de operações à GPU — [PR #185](https://github.com/gamingwithhomie/larp/pull/185) | v0.2.0 |
 | [tommiehansen](https://github.com/tommiehansen) | Inspiração para o gerenciamento adaptativo de VRAM — [PR #356](https://github.com/lobomfz/VIctory-xmem/pull/356) | v0.2.0 |
-| [rafaelprimo14-ctrl](https://github.com/rafaelprimo14-ctrl) | Integração, adaptação, compilação, testes e manutenção do LARP Hybrid | v0.1.0 e v0.2.0 |
+| [ADARKSIDE007](https://github.com/ADARKSIDE007) | Integração, adaptação, compilação, testes e manutenção do LARP Hybrid | v0.1.0 e v0.2.0 |
 
 Agradecimentos especiais a todos os desenvolvedores,
 mantenedores, colaboradores e membros da comunidade
@@ -333,7 +370,7 @@ Ao relatar problemas, informe o hardware utilizado,
 sistema operacional, versão dos drivers, resolução,
 configurações gráficas e versão do LARP Hybrid.
 
-[Relatar problemas ou enviar sugestões](https://github.com/rafaelprimo14-ctrl/LARP-Hybrid/issues)
+[Relatar problemas ou enviar sugestões](https://github.com/ADARKSIDE007/LARP-Hybrid/issues)
 
 ## Licença
 
